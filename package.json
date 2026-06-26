@@ -1,0 +1,65 @@
+{
+  "name": "playtest-agent",
+  "version": "0.1.0",
+  "description": "Browser-based acceptance testing runner for verifying deployed artefacts",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./runner": {
+      "import": "./dist/runner.mjs",
+      "require": "./dist/runner.js",
+      "types": "./dist/runner.d.ts"
+    },
+    "./spec": {
+      "import": "./dist/spec.mjs",
+      "require": "./dist/spec.js",
+      "types": "./dist/spec.d.ts"
+    }
+  },
+  "bin": {
+    "playtest": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "keywords": [
+    "testing",
+    "browser-automation",
+    "acceptance-testing",
+    "playwright",
+    "verification"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rapartlu/playtest-agent.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "playwright": "^1.40.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0",
+    "yaml": "^2.3.0"
+  },
+  "peerDependencies": {
+    "playwright": "^1.40.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}
